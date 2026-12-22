@@ -62,11 +62,15 @@ body{counter-reset:page}
 #stage section{display:none;width:1920px;height:1080px;counter-reset:none}
 #stage section.on{display:flex}
 img{-webkit-user-drag:none;user-select:none}
-#nav button{position:fixed;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:64px;border:0;border-radius:10px;background:rgba(11,27,61,.55);color:#F7F5F0;font:400 28px Arial,sans-serif;cursor:pointer;padding:0;line-height:1}
-#nav button:hover{background:rgba(11,27,61,.85)}
-#prev{left:8px}#next{right:8px}
-@media(max-width:700px){#nav button{width:34px;height:52px;font-size:22px}}
-html,body{touch-action:pan-y;overflow:hidden}
+#nav button{position:fixed;top:50%;transform:translateY(-50%);z-index:5;width:60px;height:110px;border:0;border-radius:14px;background:#02C39A;color:#0B1B3D;font:700 64px/1 Arial,sans-serif;cursor:pointer;padding:0 0 8px;box-shadow:0 2px 12px rgba(0,0,0,.35);opacity:.92}
+#nav button:active{opacity:1;filter:brightness(.9)}
+#prev{left:6px}#next{right:6px}
+#fs{position:fixed;top:10px;right:10px;z-index:6;height:44px;padding:0 16px;border:0;border-radius:22px;background:#02C39A;color:#0B1B3D;font:700 16px 'DM Sans',Arial,sans-serif;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+@media(max-width:700px){#nav button{width:52px;height:96px;font-size:56px}}
+body.rot #prev{left:50%;top:6px;transform:translateX(-50%) rotate(90deg)}
+body.rot #next{left:50%;top:auto;bottom:6px;right:auto;transform:translateX(-50%) rotate(90deg)}
+body.rot #fs{top:auto;bottom:10px;right:10px;}
+html,body{touch-action:none;overflow:hidden}
 </style></head><body oncontextmenu="return false">
 <div id="stage">
 <section id="cover" class="dark" style="flex-direction:row;align-items:center;justify-content:space-between;padding-bottom:128px;">
@@ -318,16 +322,26 @@ html,body{touch-action:pan-y;overflow:hidden}
 
 </section>
 </div>
+<button id="fs" aria-label="Full screen">Full screen</button>
 <div id="nav"><button id="prev" aria-label="Previous slide">&#8249;</button><button id="next" aria-label="Next slide">&#8250;</button></div>
 <script>
 (function(){
 var S=[].slice.call(document.querySelectorAll('#stage section')),i=0,st=document.getElementById('stage');
-function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+')';st.style.left=((innerWidth-1920*k)/2)+'px';st.style.top=((innerHeight-1080*k)/2)+'px';}
+var fill=false,rot=false;
+function fit(){rot=fill&&innerHeight>innerWidth;document.body.classList.toggle('rot',rot);
+ if(rot){var k=Math.min(innerHeight/1920,innerWidth/1080);st.style.left='0px';st.style.top='0px';st.style.transform='translate('+(innerWidth-(innerWidth-1080*k)/2)+'px,'+((innerHeight-1920*k)/2)+'px) rotate(90deg) scale('+k+')';}
+ else{var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+')';st.style.left=((innerWidth-1920*k)/2)+'px';st.style.top=((innerHeight-1080*k)/2)+'px';}}
+var fsb=document.getElementById('fs');
+fsb.onclick=function(){var d=document,e=d.documentElement;
+ if(fill){fill=false;try{if(d.fullscreenElement)d.exitFullscreen();}catch(x){}try{screen.orientation.unlock();}catch(x){}}
+ else{fill=true;try{var p=e.requestFullscreen&&e.requestFullscreen();if(p&&p.then){p.then(function(){try{screen.orientation.lock('landscape').then(fit,fit).catch(function(){});}catch(x){}}).catch(function(){});}}catch(x){}}
+ fsb.textContent=fill?'Exit full screen':'Full screen';setTimeout(fit,100);fit();};
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&fill){fill=false;fsb.textContent='Full screen';fit();}});
 function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.classList.toggle('on',j===i);});
   S[i].querySelectorAll('.pg').forEach(function(p){p.setAttribute('data-n',i+1);});try{location.hash='#'+(i+1);}catch(e){}}
 document.getElementById('prev').onclick=function(){show(i-1)};document.getElementById('next').onclick=function(){show(i+1)};
 addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);});
-var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX});addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(d<0?i+1:i-1);x0=null;});
+var x0=null;addEventListener('touchstart',function(e){x0=rot?e.touches[0].clientY:e.touches[0].clientX});addEventListener('touchend',function(e){if(x0===null)return;var d=(rot?e.changedTouches[0].clientY:e.changedTouches[0].clientX)-x0;if(Math.abs(d)>50)show(d<0?i+1:i-1);x0=null;});
 addEventListener('resize',fit);addEventListener('load',fit);fit();setTimeout(fit,300);show((parseInt(location.hash.slice(1))||1)-1);
 })();
 </script></body></html>
