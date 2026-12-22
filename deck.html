@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ora Health</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Cormorant+Garamond:wght@500;600;700&display=swap">
+<style>
+:root {
+  --navy: #0B1B3D;
+  --mist: #EDF2F4;
+  --sand: #E6DFD3;
+  --char: #3E4756;
+  --teal: #00717A;
+  --mint: #02C39A;
+  --paper: #F7F5F0;
+  --white: #FBFBF8;
+}
+body { font-family: 'DM Sans', Arial, sans-serif; color: #3E4756; }
+section { background: #EDF2F4; padding: 128px 128px 160px; box-sizing: border-box; display: flex; flex-direction: column; counter-increment: page; position: relative; }
+section.dark { background: #0B1B3D; color: #D3DEE8; }
+section.sand { background: #E6DFD3; }
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #00717A; margin: 0 0 16px 0; }
+section.dark .eyebrow { color: #02C39A; }
+h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; font-weight: 600; line-height: 1.05; color: #0B1B3D; margin: 0 0 40px 0; }
+section.dark h2 { color: #F7F5F0; }
+.lead { font-size: 32px; line-height: 1.4; margin: 0; }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1000px; margin: 0; font-size: 24px; color: #6B7686; }
+.pg { position: absolute; right: 128px; bottom: 64px; width: 120px; margin: 0; font-size: 24px; color: #6B7686; text-align: right; }
+.pg::after { content: attr(data-n); }
+section.dark .foot, section.dark .pg { color: #8EA2B5; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.row { display: flex; gap: 32px; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.card { background: #FBFBF8; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; }
+.card .num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; font-weight: 700; line-height: 1; color: #00717A; margin: 0; }
+.card .lbl { font-size: 28px; line-height: 1.35; margin: 0; }
+.card .ttl { font-size: 32px; font-weight: 700; color: #0B1B3D; margin: 0; }
+.card.navy { background: #0B1B3D; color: #D3DEE8; }
+.card.navy .ttl { color: #F7F5F0; }
+.card.navy .num { color: #02C39A; }
+.note { font-size: 28px; line-height: 1.4; margin: 0; }
+
+table { font-size: 28px; color: #3E4756; width: 100%; }
+.tbl { background: #FBFBF8; border-radius: 20px; padding: 24px 32px; box-sizing: border-box; }
+
+.mark { font-family: 'DM Sans', Arial, sans-serif; font-size: 120px; font-weight: 700; letter-spacing: -4px; color: #F7F5F0; margin: 0; line-height: 1; }
+.mark span { color: #02C39A; }
+.cover-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; font-weight: 600; line-height: 1.05; color: #F7F5F0; margin: 0 0 24px 0; }
+.cover-body { font-size: 32px; line-height: 1.4; color: #D3DEE8; margin: 0; }
+.portrait { width: 520px; height: 520px; object-fit: cover; border-radius: 260px; }
+
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { width: 56px; height: 56px; border-radius: 28px; background: #00717A; color: #FBFBF8; font-size: 32px; font-weight: 700; text-align: center; line-height: 56px; flex: none; margin: 0; }
+.step .t { font-size: 32px; line-height: 1.35; margin: 0; }
+
+html,body{margin:0;height:100%;background:#0B1B3D;overflow:hidden}
+body{counter-reset:page}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage section{display:none;width:1920px;height:1080px;counter-reset:none}
+#stage section.on{display:flex}
+#nav{position:fixed;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:12px;z-index:5}
+#nav button{font:700 16px 'DM Sans',Arial,sans-serif;border:0;border-radius:20px;padding:8px 16px;background:rgba(11,27,61,.85);color:#F7F5F0;cursor:pointer}
+img{-webkit-user-drag:none;user-select:none}
+</style></head><body oncontextmenu="return false">
+<div id="stage">
+<section id="cover" class="dark" style="flex-direction:row;align-items:center;justify-content:space-between;padding-bottom:128px;">
+<div style="display:flex;flex-direction:column;gap:40px;width:960px;">
+<p class="mark">ora<span>.</span></p>
+<div>
+<h1 class="cover-title">A proposal to partner</h1>
+<p class="cover-body">Prepared exclusively for Shay Rubin</p>
+</div>
+<p class="cover-body">Using proven US longevity imaging economics for the Israeli market. Israel’s first dedicated full-body 3T MRI screening compound.</p>
+</div>
+<img class="portrait" src="portrait.png" alt="Portrait of Shay Rubin">
+
+</section>
+<section id="why-now">
+<p class="eyebrow">The opportunity</p>
+<h2>The longevity shift is already a commercial category</h2>
+<div class="grid2">
+<div class="card"><p class="num">99% vs 29%</p><p class="lbl">Five-year breast cancer survival, Stage I versus Stage IV. Lung and pancreatic: about 65% versus 5%.</p></div>
+<div class="card"><p class="num">1 in 63</p><p class="lbl">Asymptomatic whole-body MRI scans finds actionable early-stage pathology (2025 meta-analysis).</p></div>
+<div class="card"><p class="num">$100M+</p><p class="lbl">Prenuvo revenue. Profitable, 110,000+ members, 17+ clinics, $120M Series B in 2025.</p></div>
+<div class="card"><p class="num">~$2,500</p><p class="lbl">Out-of-pocket price Ezra proved people pay. Acquired by Function Health in 2025.</p></div>
+</div>
+<p class="note" style="margin-top:32px;">Same pattern in Europe and Dubai: Neko Health waitlists, Aviv Clinics and Hum2n for Gulf clients.</p>
+<p class="foot">Ora Health · Confidential</p><p class="pg"></p>
+
+</section>
+<section id="israel-gap" class="sand">
+<p class="eyebrow">The Israeli gap</p>
+<h2>Israel has half the scanners and no private screening option</h2>
+<div class="row">
+<div class="card" style="flex:1;"><p class="num">6.6 vs 17.0</p><p class="lbl">MRI machines per million people, Israel versus the OECD average.</p></div>
+<div class="card" style="flex:1;"><p class="num">35–55 days</p><p class="lbl">Public wait for an elective outpatient MRI across the HMOs.</p></div>
+<div class="card" style="flex:1;"><p class="num">195,000+</p><p class="lbl">Dollar millionaires: a health-literate, tech-forward buyer base.</p></div>
+</div>
+<div class="grid2" style="margin-top:32px;">
+<p class="note">The HMOs reject asymptomatic preventative scans, so wealthy Israelis fly abroad or rely on back-channel favours.</p>
+<p class="note"><b>Ora price:</b> ₪4,775 single scan, ₪8,595 couple. No domestic competitor.</p>
+</div>
+<p class="foot">Ora Health · Confidential</p><p class="pg"></p>
+
+</section>
+<section id="model">
+<p class="eyebrow">The business</p>
+<h2>One owned 3T scanner, run 24 hours across three tracks</h2>
+<div class="row">
+<div class="card navy" style="flex:1;">
+<p class="ttl">The asset</p>
+<p class="lbl">Single owned 3T wide-bore MRI (70cm bore, Siemens or GE).</p>
+<p class="lbl">10–12 year life, and scarce enough in Israel to hold resale value.</p>
+<p class="lbl">Site: location to be confirmed, see the next slide.</p>
+</div>
+<div class="tbl" style="flex:2;">
+<table>
+<tr><th style="width:26%;text-align:left;">Track</th><th style="width:30%;text-align:left;">Hours</th><th style="text-align:left;">What it earns</th></tr>
+<tr><td><b>Private day</b></td><td>08:00–24:00</td><td>Up to 12 scans a day, ceiling 2,800 a year at ₪4,775</td></tr>
+<tr><td><b>HMO midnight</b></td><td>00:00–06:00</td><td>Dry lease to the HMOs at about ₪550 a scan. Backs our licence case</td></tr>
+<tr><td><b>HMO Shabbat</b></td><td>Weekends</td><td>About 20 scans a weekend, roughly ₪650K a year</td></tr>
+</table>
+</div>
+</div>
+<div class="card navy" style="margin-top:32px;">
+<p class="ttl">This is the first machine, not the last</p>
+<p class="lbl">The first MRI is how we test the market. What we learn tells us which additional services to offer and which further machines to buy.</p>
+</div>
+<p class="foot">Ora Health · Confidential</p><p class="pg"></p>
+
+</section>
+<section id="site">
+<p class="eyebrow">The site</p>
+<h2>A coastal wellness building, location still to be confirmed</h2>
+<div class="row" style="align-items:stretch;">
+<img src="building.png" alt="Rendering of the Ora Health building entrance, with timber cladding, planting and a sea view" style="width:1000px;height:560px;object-fit:cover;border-radius:20px;flex:none;">
+<div class="col" style="justify-content:center;">
+<div class="card">
+<p class="ttl">Potential locations</p>
+<p class="lbl">Caesarea High-Tech Park, beside the Caesarea–Pardes Hanna train station, with a sea view.</p>
+<p class="lbl">Prime North Tel Aviv commercial hubs, such as Ramat HaChayal.</p>
+</div>
+<p class="note">Nothing is signed. Caesarea is a potential site, not a decision.</p>
+</div>
+</div>
+<p class="foot">Illustrative rendering. Ora Health · Confidential</p><p class="pg"></p>
+
+</section>
+<section id="economics">
+<p class="eyebrow">The economics</p>
+<h2>Roughly 70% contribution per scan, and over 50% EBITDA by Year 10</h2>
+<div class="row">
+<div class="tbl" style="flex:1;">
+<table>
+<tr><th style="text-align:left;">Single scan</th><th style="text-align:right;">₪</th></tr>
+<tr><td>Price</td><td style="text-align:right;">4,775</td></tr>
+<tr><td>Reads, AI, PACS, labs, consumables</td><td style="text-align:right;">(1,440)</td></tr>
+<tr><td><b>Contribution</b></td><td style="text-align:right;"><b>3,335 (69.8%)</b></td></tr>
+</table>
+</div>
+<div class="tbl" style="flex:1.4;">
+<table>
+<tr><th style="text-align:left;">₪M</th><th style="text-align:right;">Year 1</th><th style="text-align:right;">Year 3</th><th style="text-align:right;">Year 5</th><th style="text-align:right;">Year 10</th></tr>
+<tr><td>Revenue</td><td style="text-align:right;">10.1</td><td style="text-align:right;">16.5</td><td style="text-align:right;">18.8</td><td style="text-align:right;">23.0</td></tr>
+<tr><td>EBITDA</td><td style="text-align:right;">2.6</td><td style="text-align:right;">7.1</td><td style="text-align:right;">8.8</td><td style="text-align:right;">12.1</td></tr>
+<tr><td><b>Margin</b></td><td style="text-align:right;"><b>25%</b></td><td style="text-align:right;"><b>43%</b></td><td style="text-align:right;"><b>47%</b></td><td style="text-align:right;"><b>53%</b></td></tr>
+</table>
+</div>
+</div>
+<p class="note" style="margin-top:32px;">Senior debt is fully repaid in Year 4. The scanner then keeps earning for another six to eight years.</p>
+<p class="foot">Source: Ora Health Master Model v4</p><p class="pg"></p>
+
+</section>
+<section id="capital" class="dark">
+<p class="eyebrow">The capital</p>
+<h2>₪15M of senior secured debt funds the whole build</h2>
+<div class="row">
+<div class="card navy" style="flex:1;background:#12264F;">
+<p class="ttl">Terms</p>
+<p class="lbl">7.0% coupon, plus a 10% common equity kicker on Day 1.</p>
+<p class="lbl">First fixed lien on the 3T MRI hardware.</p>
+<p class="lbl">75% of free cash flow sweeps to repayment, paid off in under four years.</p>
+<p class="lbl">Raised from external investors and the three general partners.</p>
+</div>
+<div class="tbl" style="flex:1;background:#12264F;">
+<table style="color:#D3DEE8;">
+<tr><th style="text-align:left;color:#F7F5F0;">Use of funds</th><th style="text-align:right;color:#F7F5F0;">₪M</th></tr>
+<tr><td>3T hardware and RF shielding</td><td style="text-align:right;">10.50</td></tr>
+<tr><td>Spatial fit-out and suites</td><td style="text-align:right;">2.25</td></tr>
+<tr><td>Pre-opening working capital</td><td style="text-align:right;">1.65</td></tr>
+<tr><td>MoH licensing and software setup</td><td style="text-align:right;">0.60</td></tr>
+</table>
+</div>
+</div>
+<p class="foot">Ora Health · Confidential</p><p class="pg"></p>
+
+</section>
+<section id="partnership" class="sand">
+<p class="eyebrow">The partnership</p>
+<h2>Three co-founders, and we’d like Shay to be the third</h2>
+<div class="row">
+<div class="card" style="flex:1;">
+<p class="ttl">Gideon Shaw</p>
+<p class="lbl">General Partner, Elements VC. Founder of Invocap, a $250M debt platform. Ex-Morgan Stanley and JVP. LSE.</p>
+<p class="lbl"><b>Role:</b> capital structure and financing.</p>
+</div>
+<div class="card" style="flex:1;">
+<p class="ttl">Daniel Lowy</p>
+<p class="lbl">Founder and CEO, EMU Health. Strategic operating partner and co-pitcher.</p>
+<p class="lbl"><b>Status:</b> we have presented to Daniel and he is interested.</p>
+</div>
+<div class="card navy" style="flex:1;">
+<p class="ttl">Shay Rubin</p>
+<p class="lbl">Invited as co-founder.</p>
+<p class="lbl"><b>Role:</b> [to be agreed]</p>
+<p class="lbl"><b>Proposed scope:</b> procurement of the licence and the MRI machine, real estate, and operational lead.</p>
+<p class="lbl"><b>Equity:</b> [to be agreed]</p>
+</div>
+</div>
+<p class="foot">Ora Health · Confidential</p><p class="pg"></p>
+
+</section>
+<section id="licence">
+<p class="eyebrow">The licence</p>
+<h2>The Ministry of Health licence is the critical path, and the timing is good</h2>
+<div class="row">
+<div class="card" style="flex:1;">
+<p class="ttl">Last permits</p>
+<p class="lbl">17 November 2024: the Knesset Health Committee unanimously approved 2 more MRI and 2 more CT devices, with preference for the periphery.</p>
+<p class="lbl">The State Comptroller has flagged licensing as taking years.</p>
+</div>
+<div class="card navy" style="flex:1;">
+<p class="ttl">Why now</p>
+<p class="lbl">A new government won its confidence vote on 10 December 2026, so the Ministry is under new leadership and setting its priorities.</p>
+<p class="lbl">Our midnight and Shabbat HMO tracks give it a public-benefit reason to say yes.</p>
+</div>
+<div class="card" style="flex:1;">
+<p class="ttl">The process</p>
+<p class="lbl">1. In-principle approval before any purchase.</p>
+<p class="lbl">2. Detailed licence application.</p>
+<p class="lbl">3. Radiation Control Unit inspection after installation.</p>
+<p class="lbl">4. Licence issued; radiation licence renewed yearly.</p>
+</div>
+</div>
+<p class="foot">Sources: Knesset Health Committee protocol 263; Ministry of Health special-device procedure</p><p class="pg"></p>
+
+</section>
+<section id="next-steps" class="dark">
+<p class="eyebrow">Next steps</p>
+<h2>The next 90 days</h2>
+<div class="row">
+<div style="flex:1.4;display:flex;flex-direction:column;gap:28px;">
+<div class="step"><p class="n">1</p><p class="t">Agree Shay’s role and terms as third co-founder.</p></div>
+<div class="step"><p class="n">2</p><p class="t">Shay calls Dr. Eisenberg for guidance on the licence route.</p></div>
+<div class="step"><p class="n">3</p><p class="t">Submit the in-principle application to the Ministry of Health.</p></div>
+<div class="step"><p class="n">4</p><p class="t">Close the senior debt facility with the institutional partner.</p></div>
+<div class="step"><p class="n">5</p><p class="t">Confirm the site, sign the lease and secure a Siemens or GE production slot.</p></div>
+</div>
+<div class="card navy" style="flex:1;background:#12264F;align-self:flex-start;">
+<p class="ttl">First call</p>
+<p class="lbl">Dr. Vered Eisenberg, Head of Institutional Licensing, Ministry of Health (as of Nov 2024)</p>
+<p class="lbl">052-666-8452</p>
+<p class="lbl">veredeis@bezeqint.net</p>
+</div>
+</div>
+<p class="foot">Ora Health · Confidential</p><p class="pg"></p>
+
+</section>
+<section id="appendix-protocol" class="sand">
+<p class="eyebrow">Appendix</p>
+<h2>Knesset Health Committee, protocol 263, 17 November 2024</h2>
+<div class="row">
+<div class="col" style="flex:1;">
+<div class="card">
+<p class="ttl">The decision</p>
+<p class="lbl">Approved unanimously: 2 more MRI and 2 more CT devices, taking the MRI ratio to 1 per 156,000 (63 MRI nationwide).</p>
+<p class="lbl">Dr. Eisenberg: the two new devices were not yet allocated, and the preference is always the periphery.</p>
+</div>
+</div>
+<div class="card navy" style="flex:1.5;">
+<p class="ttl">Who was there</p>
+<p style="font-size:24px;line-height:1.4;margin:0;"><b>Committee:</b> MK Yonatan Mishraki (chair), MK Tatyana Mazarsky, MK Osher Shekalim, MK Avraham Betzalel.</p>
+<p style="font-size:24px;line-height:1.4;margin:0;"><b>Ministry of Health:</b> Dr. Vered Eisenberg (Head, Institutional Licensing), Dr. Osnat Luxembourg (Head, Technology, Information and Research), Ran Ridnik (Head, Economics, Regulation and Innovation), Or Eldar (Legal), Dr. Yakir Kaufman.</p>
+<p style="font-size:24px;line-height:1.4;margin:0;"><b>Finance Ministry:</b> Gaya Ofer, Budgets Division.</p>
+<p style="font-size:24px;line-height:1.4;margin:0;"><b>HMOs:</b> Haim Fernandes (Leumit CEO), Shir Cohen (Maccabi), Chen Levi (Meuhedet), Dr. Binyamin Zeev Sander (Clalit).</p>
+<p style="font-size:24px;line-height:1.4;margin:0;"><b>Others:</b> Dr. Nati Blum (Amda), Dr. Adit Dubi Sobol (Assuta Beer Sheva), Knesset researcher Shelly Levy, committee counsel Noa Ben Shabbat.</p>
+</div>
+</div>
+<p class="foot">Source: Knesset Health Committee protocol no. 263</p><p class="pg"></p>
+
+</section>
+<section id="protocol-p1" class="sand" style="flex-direction:row;gap:64px;align-items:center;padding-bottom:128px;">
+<img src="protocol-1.png" alt="First page of Knesset Health Committee protocol no. 263 with the Knesset emblem, the agenda and the attendee list, in Hebrew" style="width:559px;height:790px;object-fit:contain;flex:none;box-shadow:0 8px 32px rgba(11,27,61,0.25);">
+<div style="display:flex;flex-direction:column;gap:24px;width:960px;">
+<p class="eyebrow">Appendix: the official record</p>
+<h2 style="margin:0;">Protocol no. 263 of the Knesset Health Committee</h2>
+<p class="lead">Sunday, 17 November 2024, 11:00. The agenda was the draft Public Health Regulations (Special Medical Devices) (Amendment), 2024.</p>
+<p class="lead">The cover page lists the committee members, the Ministry of Health and Finance Ministry officials, the HMO heads and the others present.</p>
+<p class="note" style="color:#6B7686;">Source: Knesset protocol, page 1 of 54.</p>
+</div>
+
+</section>
+<section id="protocol-p3" class="sand" style="flex-direction:row;gap:64px;align-items:center;padding-bottom:128px;">
+<img src="protocol-3.png" alt="Page 3 of the Knesset Health Committee protocol, in Hebrew, where Dr. Vered Eisenberg answers questions on the number of MRI machines and the new ratio" style="width:559px;height:790px;object-fit:contain;flex:none;box-shadow:0 8px 32px rgba(11,27,61,0.25);">
+<div style="display:flex;flex-direction:column;gap:24px;width:960px;">
+<p class="eyebrow">Appendix: the official record</p>
+<h2 style="margin:0;">The Ministry’s own numbers on MRI</h2>
+<p class="lead">On page 3, Dr. Vered Eisenberg tells the committee there are currently 63 MRI machines nationwide.</p>
+<p class="lead">The amendment moves the ratio to 1 per 156,000 people and adds two MRI machines.</p>
+<p class="note" style="color:#6B7686;">Source: Knesset protocol, page 3 of 54.</p>
+</div>
+
+</section>
+</div>
+<div id="nav"><button id="prev" aria-label="Previous slide">Back</button><button id="next" aria-label="Next slide">Next</button></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('#stage section')),i=0,st=document.getElementById('stage');
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+')';st.style.left=((innerWidth-1920*k)/2)+'px';st.style.top=((innerHeight-1080*k)/2)+'px';}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.classList.toggle('on',j===i);});
+  S[i].querySelectorAll('.pg').forEach(function(p){p.setAttribute('data-n',i+1);});try{location.hash='#'+(i+1);}catch(e){}}
+document.getElementById('prev').onclick=function(){show(i-1)};document.getElementById('next').onclick=function(){show(i+1)};
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX});addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(d<0?i+1:i-1);x0=null;});
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+})();
+</script></body></html>
